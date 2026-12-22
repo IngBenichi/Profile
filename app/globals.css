@@ -29,6 +29,7 @@
     --input: 40 20% 84%;
     --ring: 165 85% 30%;
     --radius: 1.25rem;
+    --exotic-mid: 30 85% 46%;
   }
 
   .dark {
@@ -51,6 +52,7 @@
     --border: 165 30% 18%;
     --input: 165 30% 18%;
     --ring: 158 100% 62%;
+    --exotic-mid: 45 95% 72%;
   }
 }
 
@@ -71,7 +73,10 @@
 @layer components {
   /* Bioluminescent gradient for hero and highlight text. */
   .text-exotic {
-    @apply bg-gradient-to-r from-primary via-amber-200 to-accent bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--exotic-mid)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   /* Soft glowing edge for cards and primary actions. */
   .glow-edge {
@@ -81,4 +86,32 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Franja de tecnologías en movimiento (CSS, sin JS). */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* View Transitions: el cambio de tema se revela con un círculo desde el clic. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

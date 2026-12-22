@@ -38,6 +38,8 @@ import {
 } from "@/components/ui/carousel";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+import HorizontalScroll from "@/components/horizontal-scroll";
+import Marquee from "@/components/marquee";
 
 const DynamicGalaxyScene = dynamic(() => import("@/components/galaxy-canvas"), {
   ssr: false,
@@ -81,7 +83,7 @@ export default function Home() {
             <ThemeToggle />
             <Button
               asChild
-              className="bg-gradient-to-r from-primary via-amber-200 to-accent text-primary-foreground font-semibold shadow-lg glow-edge hover:opacity-90 transition-all"
+              className="bg-gradient-to-r from-primary to-accent text-white dark:text-[hsl(172_50%_5%)] font-semibold shadow-lg glow-edge hover:opacity-90 transition-all"
               size="sm"
             >
               <Link href="#contact" className="flex items-center gap-2">
@@ -114,17 +116,18 @@ export default function Home() {
               transition={{ duration: 0.7, ease: "easeOut" }}
               viewport={{ once: true }}
             >
-              <div className="inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-medium mb-6">
+              <div data-hero-fade className="inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-medium mb-6">
                 <span className="flex h-2 w-2 rounded-full bg-primary mr-2"></span>
                 <span>Disponible para nuevas oportunidades</span>
               </div>
-              <h1 className="font-display text-5xl md:text-7xl font-extrabold tracking-tight text-exotic drop-shadow-lg mb-2">
-                Camilo Benitez
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] mb-2">
+                <span className="block overflow-hidden pb-1"><span data-hero-word className="inline-block text-exotic">Camilo</span></span>
+                <span className="block overflow-hidden pb-1"><span data-hero-word className="inline-block text-exotic">Benitez</span></span>
               </h1>
-              <h2 className="mt-2 text-2xl md:text-3xl font-medium text-muted-foreground">
+              <h2 data-hero-fade className="mt-2 text-2xl md:text-3xl font-medium text-muted-foreground">
                 Ingeniero de Software Backend
               </h2>
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div data-hero-fade className="mt-8 flex flex-wrap gap-4">
                 <Button size="lg" className="gap-2 group" asChild>
                   <Link
                   href="/CV%20Camilo%20Benitez%20Valdes.pdf"
@@ -204,6 +207,8 @@ export default function Home() {
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent"></div>
       </motion.section>
+
+      <Marquee />
 
       {/* About Me Section */}
       <motion.section
@@ -760,7 +765,7 @@ export default function Home() {
             </h2>
           </div>
           <div className="relative">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <HorizontalScroll>
               <ProjectCard
                 title="Benichi's Blog"
                 role="Desarrollador Backend Líder"
@@ -845,7 +850,7 @@ export default function Home() {
                 demoUrl="https://v0-battle-zone-landing-page.vercel.app/"
                 imageUrl="/battle.png?height=300&width=600"
               />
-            </div>
+            </HorizontalScroll>
           </div>
         </div>
       </motion.section>
