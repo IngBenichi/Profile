@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { getPortfolioData, savePortfolioData } from "@/lib/data"
+import { requireAdmin } from "@/lib/auth"
 import type {
   ProfileData,
   ProjectData,
@@ -14,6 +15,7 @@ import type {
 
 // Profile actions
 export async function updateProfile(profile: ProfileData) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedData = {
     ...data,
@@ -30,6 +32,7 @@ export async function updateProfile(profile: ProfileData) {
 
 // Project actions
 export async function createProject(project: Omit<ProjectData, "id">) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const newId = data.projects.length > 0 ? Math.max(...data.projects.map((p) => p.id)) + 1 : 1
   const newProject = {
@@ -47,6 +50,7 @@ export async function createProject(project: Omit<ProjectData, "id">) {
 }
 
 export async function updateProject(project: ProjectData) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedProjects = data.projects.map((p) => (p.id === project.id ? project : p))
   const updatedData = {
@@ -61,6 +65,7 @@ export async function updateProject(project: ProjectData) {
 }
 
 export async function deleteProject(id: number) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedProjects = data.projects.filter((p) => p.id !== id)
   const updatedData = {
@@ -75,6 +80,7 @@ export async function deleteProject(id: number) {
 
 // Experience actions
 export async function createExperience(experience: Omit<ExperienceData, "id">) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const newId = data.experience.length > 0 ? Math.max(...data.experience.map((e) => e.id)) + 1 : 1
   const newExperience = {
@@ -92,6 +98,7 @@ export async function createExperience(experience: Omit<ExperienceData, "id">) {
 }
 
 export async function updateExperience(experience: ExperienceData) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedExperiences = data.experience.map((e) => (e.id === experience.id ? experience : e))
   const updatedData = {
@@ -106,6 +113,7 @@ export async function updateExperience(experience: ExperienceData) {
 }
 
 export async function deleteExperience(id: number) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedExperiences = data.experience.filter((e) => e.id !== id)
   const updatedData = {
@@ -120,6 +128,7 @@ export async function deleteExperience(id: number) {
 
 // Education actions
 export async function createEducation(education: Omit<EducationData, "id">) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const newId = data.education.length > 0 ? Math.max(...data.education.map((e) => e.id)) + 1 : 1
   const newEducation = {
@@ -137,6 +146,7 @@ export async function createEducation(education: Omit<EducationData, "id">) {
 }
 
 export async function updateEducation(education: EducationData) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedEducations = data.education.map((e) => (e.id === education.id ? education : e))
   const updatedData = {
@@ -151,6 +161,7 @@ export async function updateEducation(education: EducationData) {
 }
 
 export async function deleteEducation(id: number) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedEducations = data.education.filter((e) => e.id !== id)
   const updatedData = {
@@ -165,6 +176,7 @@ export async function deleteEducation(id: number) {
 
 // Testimonial actions
 export async function createTestimonial(testimonial: Omit<TestimonialData, "id">) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const newId = data.testimonials.length > 0 ? Math.max(...data.testimonials.map((t) => t.id)) + 1 : 1
   const newTestimonial = {
@@ -182,6 +194,7 @@ export async function createTestimonial(testimonial: Omit<TestimonialData, "id">
 }
 
 export async function updateTestimonial(testimonial: TestimonialData) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedTestimonials = data.testimonials.map((t) => (t.id === testimonial.id ? testimonial : t))
   const updatedData = {
@@ -196,6 +209,7 @@ export async function updateTestimonial(testimonial: TestimonialData) {
 }
 
 export async function deleteTestimonial(id: number) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedTestimonials = data.testimonials.filter((t) => t.id !== id)
   const updatedData = {
@@ -210,6 +224,7 @@ export async function deleteTestimonial(id: number) {
 
 // Skills actions
 export async function updateSkills(skills: SkillsData) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedData = {
     ...data,
@@ -223,6 +238,7 @@ export async function updateSkills(skills: SkillsData) {
 
 // Contact actions
 export async function updateContact(contact: ContactData) {
+  await requireAdmin()
   const data = await getPortfolioData()
   const updatedData = {
     ...data,

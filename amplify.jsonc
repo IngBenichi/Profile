@@ -1,0 +1,23 @@
+{
+  "name": "profile",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "pnpm install --frozen-lockfile",
+    "build": "pnpm exec adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "profile",
+      "emailAndPassword": {
+        "enabled": true,
+        // Sin registro público: las cuentas se crean desde la CLI.
+        "disableSignUp": true,
+        "minPasswordLength": 12
+      }
+    }
+  }
+}
