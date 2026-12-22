@@ -1,6 +1,4 @@
 "use client";
-import { Roboto_Slab } from "next/font/google";
-
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -45,11 +43,9 @@ const DynamicGalaxyScene = dynamic(() => import("@/components/galaxy-canvas"), {
   ssr: false,
 });
 
-const robotoSlab = Roboto_Slab({ subsets: ["latin"], weight: ["400", "700"] });
-
 export default function Home() {
   return (
-    <main className={`min-h-screen bg-background ${robotoSlab.className}`}>
+    <main className="min-h-screen bg-background">
       {/* Header with theme toggle */}
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 max-w-6xl items-center justify-between">
@@ -59,7 +55,7 @@ export default function Home() {
           </Link>
 
           {/* Navegación (solo en pantallas medianas y grandes) */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden xl:flex items-center gap-6">
             {[
               { href: "#about", label: "Sobre mí" },
               { href: "#skills", label: "Habilidades" },
@@ -72,7 +68,7 @@ export default function Home() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="relative text-sm font-medium text-muted-foreground hover:text-primary transition-colors px-2 py-1 group"
+                className="relative whitespace-nowrap text-sm font-medium text-muted-foreground hover:text-primary transition-colors px-2 py-1 group"
               >
                 <span>{item.label}</span>
                 <span className="absolute left-0 -bottom-0.5 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
@@ -85,7 +81,7 @@ export default function Home() {
             <ThemeToggle />
             <Button
               asChild
-              className="bg-gradient-to-r from-primary via-fuchsia-500 to-blue-500 text-white font-semibold shadow-lg hover:from-primary/90 hover:to-blue-500/90 transition-all"
+              className="bg-gradient-to-r from-primary via-amber-200 to-accent text-primary-foreground font-semibold shadow-lg glow-edge hover:opacity-90 transition-all"
               size="sm"
             >
               <Link href="#contact" className="flex items-center gap-2">
@@ -105,6 +101,9 @@ export default function Home() {
         viewport={{ once: true }}
         className="relative py-24 md:py-32 px-4 overflow-hidden bg-gradient-to-br from-background to-muted/50"
       >
+        {/* Luces bioluminiscentes de fondo */}
+        <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-accent/20 blur-3xl" />
         {/* Galaxia animada 3D usando Three.js */}
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="flex flex-col md:flex-row items-center gap-10">
@@ -119,7 +118,7 @@ export default function Home() {
                 <span className="flex h-2 w-2 rounded-full bg-primary mr-2"></span>
                 <span>Disponible para nuevas oportunidades</span>
               </div>
-              <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary via-fuchsia-500 to-blue-500 drop-shadow-lg mb-2">
+              <h1 className="font-display text-5xl md:text-7xl font-extrabold tracking-tight text-exotic drop-shadow-lg mb-2">
                 Camilo Benitez
               </h1>
               <h2 className="mt-2 text-2xl md:text-3xl font-medium text-muted-foreground">
@@ -191,7 +190,7 @@ export default function Home() {
               viewport={{ once: true }}
               style={{ perspective: 1000 }}
             >
-              <div className="relative w-64 h-64 rounded-full overflow-hidden border-4 border-background shadow-xl">
+              <div className="relative w-64 h-64 rounded-full overflow-hidden border-4 border-primary/40 shadow-xl glow-edge">
                 <Image
                   src="/profile.png?height=256&width=256"
                   alt="Camilo Benitez"

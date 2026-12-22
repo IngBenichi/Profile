@@ -31,7 +31,7 @@ function Stars() {
   return (
     <group ref={group}>
       <points geometry={starGeo.current}>
-        <pointsMaterial color="#b8c6ff" size={0.7} sizeAttenuation />
+        <pointsMaterial color="#7dffd0" size={0.7} sizeAttenuation />
       </points>
     </group>
   );
