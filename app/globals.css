@@ -2,115 +2,120 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Exotic direction: "bioluminescent jungle".
- * Deep jungle ink background, bioluminescent mint as the primary signal,
- * hibiscus coral as the accent, warm cocoa for surfaces.
- */
+/* Dirección: consola de ingeniería editorial. Colores planos: cobalto, mandarina y lima. */
 @layer base {
   :root {
-    --background: 45 40% 97%;
-    --foreground: 172 45% 8%;
-    --card: 45 35% 99%;
-    --card-foreground: 172 45% 8%;
-    --popover: 45 35% 99%;
-    --popover-foreground: 172 45% 8%;
-    --primary: 165 85% 30%;
-    --primary-foreground: 45 40% 97%;
-    --secondary: 35 35% 90%;
-    --secondary-foreground: 172 45% 8%;
-    --muted: 40 30% 92%;
-    --muted-foreground: 170 15% 35%;
-    --accent: 350 80% 55%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 45 40% 97%;
-    --border: 40 20% 84%;
-    --input: 40 20% 84%;
-    --ring: 165 85% 30%;
-    --radius: 1.25rem;
-    --exotic-mid: 30 85% 46%;
+    --background: 80 14% 96%;
+    --foreground: 150 8% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 150 8% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 8% 7%;
+    --primary: 227 90% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 80 10% 90%;
+    --secondary-foreground: 150 8% 7%;
+    --muted: 80 10% 91%;
+    --muted-foreground: 150 5% 33%;
+    --accent: 80 10% 90%;
+    --accent-foreground: 150 8% 7%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 90 6% 80%;
+    --input: 90 6% 55%;
+    --ring: 227 90% 52%;
+    --radius: 0.75rem;
+    --spark: 17 100% 52%;
+    --volt: 74 86% 60%;
+    --volt-foreground: 150 10% 7%;
   }
 
   .dark {
-    --background: 172 45% 5%;
-    --foreground: 45 40% 94%;
-    --card: 170 38% 8%;
-    --card-foreground: 45 40% 94%;
-    --popover: 170 38% 8%;
-    --popover-foreground: 45 40% 94%;
-    --primary: 158 100% 62%;
-    --primary-foreground: 172 50% 5%;
-    --secondary: 30 30% 12%;
-    --secondary-foreground: 45 40% 94%;
-    --muted: 170 25% 12%;
-    --muted-foreground: 150 15% 68%;
-    --accent: 350 95% 66%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 70% 45%;
-    --destructive-foreground: 45 40% 94%;
-    --border: 165 30% 18%;
-    --input: 165 30% 18%;
-    --ring: 158 100% 62%;
-    --exotic-mid: 45 95% 72%;
+    --background: 216 14% 6%;
+    --foreground: 80 14% 95%;
+    --card: 214 13% 10%;
+    --card-foreground: 80 14% 95%;
+    --popover: 214 13% 10%;
+    --popover-foreground: 80 14% 95%;
+    --primary: 224 100% 70%;
+    --primary-foreground: 216 30% 6%;
+    --secondary: 214 11% 15%;
+    --secondary-foreground: 80 14% 95%;
+    --muted: 214 11% 14%;
+    --muted-foreground: 210 8% 68%;
+    --accent: 214 11% 17%;
+    --accent-foreground: 80 14% 95%;
+    --destructive: 0 80% 68%;
+    --destructive-foreground: 216 30% 6%;
+    --border: 214 9% 22%;
+    --input: 214 9% 40%;
+    --ring: 224 100% 70%;
+    --spark: 17 100% 60%;
+    --volt: 74 86% 62%;
+    --volt-foreground: 150 10% 7%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
-  h1,
-  h2 {
-    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.02em;
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid hsl(var(--spark));
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: hsl(var(--volt));
+    color: hsl(var(--volt-foreground));
   }
 }
 
 @layer components {
-  /* Bioluminescent gradient for hero and highlight text. */
-  .text-exotic {
-    background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--exotic-mid)), hsl(var(--accent)));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .shell {
+    @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8;
   }
-  /* Soft glowing edge for cards and primary actions. */
-  .glow-edge {
-    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.25), 0 10px 40px -12px hsl(var(--primary) / 0.45);
+  .section {
+    @apply py-20 lg:py-28;
+  }
+  .title {
+    @apply font-display text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Franja de tecnologías en movimiento (CSS, sin JS). */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 32s linear infinite;
-}
-.marquee-pause:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-/* View Transitions: el cambio de tema se revela con un círculo desde el clic. */
+/* View Transitions: el tema se revela en círculo (ver lib/motion.ts). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
+.theme-vt * {
+  view-transition-name: none !important;
+}
+::view-transition-old(console),
+::view-transition-old(skills) {
+  animation: vt-out 180ms ease-in both;
+}
+::view-transition-new(console),
+::view-transition-new(skills) {
+  animation: vt-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) 100ms both;
+}
+@keyframes vt-out {
+  to { opacity: 0; transform: translateX(-24px); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateX(32px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }
