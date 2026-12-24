@@ -69,8 +69,9 @@ export function Building({ kind }: { kind: BuildingKind }) {
           <Box x={0} y={1.15} w={2} d={0.35} z={0.9} h={0.45} fill={color.wall} />
           {[-0.75, -0.25, 0.25, 0.75].map((x) => {
             const [cx, cy] = iso(x, 1.34, 1.12);
-            return <circle key={x} cx={cx} cy={cy} r={3.2} fill={color.lime} />;
+            return <circle key={x} data-anim="blink" cx={cx} cy={cy} r={3.2} fill={color.lime} />;
           })}
+          <polygon data-anim="sweep" data-origin={iso(0, 0, 2.35).join(" ")} points={pts([0, 0, 2.35], [-1.5, 0, 3.9], [-0.5, 0, 4.2])} fill={color.glass} opacity={0.28} />
           <polygon points={pts([-0.4, 1, 0], [0.4, 1, 0], [0.4, 1, 0.75], [-0.4, 1, 0.75])} fill={color.glass} />
           <Box w={1.4} d={1.2} z={1.9} h={0.45} fill={color.dark} />
           <polygon points={pts([-0.25, 0.6, 1.98], [0.3, 0.6, 2.12], [-0.25, 0.6, 2.27])} fill={color.lime} />
@@ -81,7 +82,7 @@ export function Building({ kind }: { kind: BuildingKind }) {
         <g>
           <Box w={1.9} d={1.9} h={3.2} fill={color.dark} />
           <Windows w={1.9} d={1.9} h={3.2} cols={3} rows={6} />
-          <polyline points={pts([-0.8, 0.96, 0.7], [-0.4, 0.96, 1.3], [-0.05, 0.96, 1.05], [0.35, 0.96, 2.1], [0.8, 0.96, 2.7])} fill="none" stroke={color.lime} strokeWidth={4} strokeLinejoin="round" />
+          <polyline data-anim="chart" pathLength={1} strokeDasharray="1 1" points={pts([-0.8, 0.96, 0.7], [-0.4, 0.96, 1.3], [-0.05, 0.96, 1.05], [0.35, 0.96, 2.1], [0.8, 0.96, 2.7])} fill="none" stroke={color.lime} strokeWidth={4} strokeLinejoin="round" />
           <Box w={1.3} d={1.3} z={3.2} h={0.5} fill={color.lime} />
           <Box w={0.1} d={0.1} z={3.7} h={0.9} fill={color.wall} />
         </g>
@@ -97,7 +98,10 @@ export function Building({ kind }: { kind: BuildingKind }) {
           <Box w={2.6} d={2.3} y={0.1} z={1.3} h={0.2} fill={color.orange} />
           <Box w={1.3} d={1.3} z={1.5} h={1.5} fill={color.wall} />
           <circle cx={cx} cy={cy} r={17} fill={color.lime} stroke={color.dark} strokeWidth={3} />
-          <path d={`M${cx} ${cy - 11}V${cy}L${cx + 8} ${cy + 4}`} fill="none" stroke="hsl(var(--volt-foreground))" strokeWidth={3} strokeLinecap="round" />
+          <g stroke="hsl(var(--volt-foreground))" strokeLinecap="round">
+            <line data-anim="hour" data-origin={`${cx} ${cy}`} x1={cx} y1={cy} x2={cx} y2={cy - 8} strokeWidth={3.5} />
+            <line data-anim="minute" data-origin={`${cx} ${cy}`} x1={cx} y1={cy} x2={cx} y2={cy - 13} strokeWidth={2} />
+          </g>
           <Box w={1.5} d={1.5} z={3} h={0.25} fill={color.orange} />
         </g>
       );
@@ -123,6 +127,7 @@ export function Building({ kind }: { kind: BuildingKind }) {
             return (
               <g key={`${x}${y}`}>
                 <Box x={x} y={y} w={0.12} d={0.12} h={2.35} fill={color.wall} />
+                <polygon data-anim="sweep" data-origin={`${cx} ${cy}`} points={`${cx},${cy} ${cx - 22},${cy - 75} ${cx + 22},${cy - 75}`} fill={color.lime} opacity={0.16} />
                 <circle cx={cx} cy={cy} r={11} fill={color.lime} opacity={0.3} />
                 <circle cx={cx} cy={cy} r={5} fill={color.lime} />
               </g>
@@ -138,9 +143,31 @@ export function Building({ kind }: { kind: BuildingKind }) {
           <Box x={-0.3} y={-0.2} w={0.7} d={0.7} z={0.5} h={0.5} fill={color.blue} />
           <Box x={0.9} y={-0.8} w={0.18} d={0.18} h={3.4} fill={color.lime} />
           <Box x={0.1} y={-0.8} w={2.4} d={0.14} z={3.4} h={0.16} fill={color.lime} />
-          <path d={`M${iso(-0.6, -0.8, 3.4).join(" ")}L${iso(-0.6, -0.8, 1.9).join(" ")}`} stroke={color.wall} strokeWidth={1.5} />
-          <Box x={-0.6} y={-0.8} w={0.4} d={0.4} z={1.55} h={0.35} fill={color.orange} />
+          <line data-anim="cable" x1={iso(-0.6, -0.8, 3.4)[0]} y1={iso(-0.6, -0.8, 3.4)[1]} x2={iso(-0.6, -0.8, 1.9)[0]} y2={iso(-0.6, -0.8, 1.9)[1]} stroke={color.wall} strokeWidth={1.5} />
+          <g data-anim="load">
+            <Box x={-0.6} y={-0.8} w={0.4} d={0.4} z={1.55} h={0.35} fill={color.orange} />
+          </g>
         </g>
       );
   }
+}
+
+/** El carrito que recorre la avenida: de perfil, porque la avenida va horizontal en pantalla. */
+export function Car() {
+  return (
+    <g>
+      <polygon points="30,-12 92,-26 92,6" fill={color.glass} opacity={0.3} />
+      <ellipse cx={0} cy={4} rx={38} ry={6} fill="rgb(0 0 0 / 0.3)" />
+      <rect x={-34} y={-20} width={68} height={19} rx={8} fill={color.orange} />
+      <path d="M-20 -19L-12 -36H12L23 -19Z" fill={color.wall} />
+      <path d="M-14 -21L-9 -32H-1V-21ZM3 -21V-32H10L17 -21Z" fill={color.dark} />
+      <rect x={29} y={-15} width={6} height={6} rx={2} fill={color.lime} />
+      {[-19, 19].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy={-1} r={8} fill="#111" />
+          <circle cx={x} cy={-1} r={3} fill={color.wall} />
+        </g>
+      ))}
+    </g>
+  );
 }

@@ -1,9 +1,9 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/motion";
-import { Box, Building, color, iso, pts, type BuildingKind } from "./buildings";
+import { Box, Building, Car, color, iso, pts, type BuildingKind } from "./buildings";
 
-export type Place = { name: string; role: string; building: BuildingKind };
+export type Place = { name: string; role: string; building: BuildingKind; image?: string; size?: readonly [number, number] };
 
 // Los lotes avanzan hacia la derecha, alternando a un lado y otro de la avenida.
 const lots = (n: number) => Array.from({ length: n }, (_, i) => {
@@ -13,6 +13,16 @@ const lots = (n: number) => Array.from({ length: n }, (_, i) => {
 
 type View = { x: number; y: number; w: number; h: number };
 const box = (v: View) => `${v.x} ${v.y} ${v.w} ${v.h}`;
+
+// Valla a la derecha de cada edificio, con la captura en su proporción real.
+const billboard = (size: readonly [number, number]) => {
+  const k = Math.min(190 / size[0], 120 / size[1]);
+  return { w: size[0] * k, h: size[1] * k };
+};
+
+// El carrito va sobre la avenida: x en pantalla, a la altura de la calle.
+// Se detiene un poco antes de cada lote para que el edificio no lo tape.
+const carAt = (road: number) => iso(road - 1.6, -(road - 1.6));
 
 export default function CityMap({ places, onOpen }: { places: Place[]; onOpen: (i: number) => void }) {
   const root = useRef<HTMLDivElement>(null);
@@ -25,14 +35,32 @@ export default function CityMap({ places, onOpen }: { places: Place[]; onOpen: (
   const centers = spots.map((s) => iso(s.x, s.y));
   const xs = centers.map((c) => c[0]);
   const overview: View = { x: Math.min(...xs) - 130, y: -330, w: Math.max(...xs) - Math.min(...xs) + 260, h: 520 };
-  const focus = (i: number): View => ({ x: centers[i][0] - 340, y: centers[i][1] - 270, w: 680, h: 400 });
+  const focus = (i: number): View => ({ x: centers[i][0] - 270, y: centers[i][1] - 270, w: 680, h: 400 });
   const order = spots.map((s, i) => i).sort((a, b) => spots[a].x + spots[a].y - (spots[b].x + spots[b].y));
   const last = spots[spots.length - 1].road;
   const stops = places.length + 1;
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
+    // El reloj de la casa de subastas marca la hora del visitante.
+    const tick = () => {
+      const now = new Date();
+      const q = gsap.utils.selector(svg.current);
+      q('[data-anim="hour"]').forEach((el) => gsap.set(el, { rotation: ((now.getHours() % 12) + now.getMinutes() / 60) * 30, svgOrigin: el.getAttribute("data-origin")! }));
+      q('[data-anim="minute"]').forEach((el) => gsap.set(el, { rotation: now.getMinutes() * 6, svgOrigin: el.getAttribute("data-origin")! }));
+    };
+    tick();
+    const clock = window.setInterval(tick, 20000);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const q = gsap.utils.selector(svg.current);
+      q('[data-anim="blink"]').forEach((el, i) => gsap.to(el, { opacity: 0.2, duration: 0.35, delay: (i % 2) * 0.35, repeat: -1, yoyo: true }));
+      q('[data-anim="sweep"]').forEach((el, i) => {
+        const svgOrigin = el.getAttribute("data-origin")!;
+        gsap.fromTo(el, { rotation: -24, svgOrigin }, { rotation: 24, svgOrigin, duration: 2.2 + (i % 3) * 0.5, delay: -i * 0.6, ease: "sine.inOut", repeat: -1, yoyo: true });
+      });
+      gsap.fromTo(q('[data-anim="chart"]'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.4, ease: "power1.inOut", repeat: -1, repeatDelay: 1.2 });
+      gsap.to(q('[data-anim="load"]'), { y: -34, duration: 2.4, ease: "sine.inOut", repeat: -1, yoyo: true });
+      gsap.to(q('[data-anim="cable"]'), { attr: { y2: "-=34" }, duration: 2.4, ease: "sine.inOut", repeat: -1, yoyo: true });
       // Peticiones viajando por la avenida.
       gsap.utils.toArray<SVGCircleElement>("[data-packet]", svg.current).forEach((dot, i) => {
         const [x0, y0] = iso(-4, 4);
@@ -46,8 +74,15 @@ export default function CityMap({ places, onOpen }: { places: Place[]; onOpen: (
     });
     mm.add("(min-height: 640px) and (prefers-reduced-motion: no-preference)", () => {
       const view = { ...overview };
+      const car = svg.current?.querySelector("[data-car]") ?? null;
+      const [sx, sy] = carAt(-4);
+      gsap.set(car, { x: sx, y: sy });
       const timeline = gsap.timeline({ paused: true });
-      places.forEach((_, i) => timeline.to(view, { ...focus(i), duration: 1, ease: "power1.inOut", onUpdate: () => svg.current?.setAttribute("viewBox", box(view)) }));
+      places.forEach((_, i) => {
+        const [x, y] = carAt(spots[i].road);
+        timeline.to(view, { ...focus(i), duration: 1, ease: "power1.inOut", onUpdate: () => svg.current?.setAttribute("viewBox", box(view)) }, i);
+        timeline.to(car, { x, y, duration: 1, ease: "power1.inOut" }, i);
+      });
       trigger.current = ScrollTrigger.create({
         trigger: stage.current,
         start: "top top",
@@ -55,7 +90,7 @@ export default function CityMap({ places, onOpen }: { places: Place[]; onOpen: (
         pin: true,
         scrub: 0.5,
         // La cámara siempre termina centrada en un edificio.
-        snap: { snapTo: 1 / places.length, duration: { min: 0.2, max: 0.6 }, ease: "power1.inOut" },
+        snap: { snapTo: 1 / places.length, duration: { min: 0.2, max: 0.6 }, ease: "power1.inOut", inertia: false, directional: false },
         animation: timeline,
         refreshPriority: 1,
         invalidateOnRefresh: true,
@@ -68,7 +103,10 @@ export default function CityMap({ places, onOpen }: { places: Place[]; onOpen: (
         svg.current?.setAttribute("viewBox", box(overview));
       };
     });
-    return () => mm.revert();
+    return () => {
+      window.clearInterval(clock);
+      mm.revert();
+    };
   }, []);
 
   const visit = (i: number) => {
@@ -105,6 +143,9 @@ export default function CityMap({ places, onOpen }: { places: Place[]; onOpen: (
                   ))}
                 </g>
               ))}
+              <g data-car transform={`translate(${carAt(-4).join(" ")})`}>
+                <Car />
+              </g>
               {order.map((i) => {
                 const [cx, cy] = centers[i];
                 const on = i === active;
@@ -131,6 +172,21 @@ export default function CityMap({ places, onOpen }: { places: Place[]; onOpen: (
                         </g>
                       </g>
                     </g>
+                    {places[i].image && places[i].size && (() => {
+                      const { w, h } = billboard(places[i].size!);
+                      return (
+                        <g
+                          aria-hidden
+                          onClick={() => onOpen(i)}
+                          className={`cursor-pointer transition-opacity duration-500 ${on ? "opacity-100" : "pointer-events-none opacity-0"}`}
+                          transform={`translate(100 ${-70 - h})`}
+                        >
+                          <path d={`M24 ${h}V${h + 62}M${w - 24} ${h}V${h + 62}`} stroke={color.dark} strokeWidth={7} />
+                          <rect x={-7} y={-7} width={w + 14} height={h + 14} rx={8} fill={color.dark} />
+                          <image href={places[i].image} width={w} height={h} />
+                        </g>
+                      );
+                    })()}
                   </g>
                 );
               })}

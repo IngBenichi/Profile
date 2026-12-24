@@ -14,7 +14,7 @@ const site = {
   building: "site" as const,
   description: "El próximo edificio: un sistema en vivo que podrás intentar tumbar para ver cómo se recupera.",
 };
-const places: Place[] = [...projects.map((p) => ({ name: p.title, role: p.role, building: p.building })), site];
+const places: Place[] = [...projects.map((p) => ({ name: p.title, role: p.role, building: p.building, image: p.image, size: p.size })), site];
 
 type Project = (typeof projects)[number];
 
