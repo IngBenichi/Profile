@@ -28,9 +28,23 @@
     --spark: 17 100% 52%;
     --volt: 74 86% 60%;
     --volt-foreground: 150 10% 7%;
+    /* Benichi City: de día */
+    --city-sky: 210 60% 93%;
+    --city-ground: 90 14% 84%;
+    --city-road: 210 8% 62%;
+    --city-wall: 40 25% 96%;
+    --city-dark: 220 18% 34%;
+    --city-window: 212 45% 36%;
   }
 
   .dark {
+    /* Benichi City: de noche, ventanas encendidas */
+    --city-sky: 224 30% 8%;
+    --city-ground: 218 18% 13%;
+    --city-road: 216 14% 24%;
+    --city-wall: 220 12% 62%;
+    --city-dark: 222 20% 22%;
+    --city-window: 45 95% 68%;
     --background: 216 14% 6%;
     --foreground: 80 14% 95%;
     --card: 214 13% 10%;
